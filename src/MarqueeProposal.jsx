@@ -7,16 +7,18 @@ const MarqueeProposal = () => {
     "You light up my world like no one else.",
     "Every moment with you feels like magic.",
     "My world begins and ends with you in it.",
-    "You're the reason my heart beats faster.",
+    "njn chytha ealla misstakes and hurt nn sorryyy big sorry 😘😭",
     "Life feels complete when you're around.",
     "I can't imagine my future without you.",
-    "You're my sunshine on the darkest days.",
+    "namaukk kore problems vannu...but namal eallo face chythu eni namal munnott strong aayitt povu.",
     "With you, every day is a blessing.",
     "You’re the missing piece that completes my heart.",
-    "You make even ordinary moments feel extraordinary.",
+    "ente charachter kaaranam ne kore hurt aaayi ..sorry for beging a bad one .",
+    "orikalu hurt chyanam nn vijarichitt la ...ente sound modulation and character kaarano pattiyath aa..please forgive me for beging a bad one .",
     "You make my world brighter and happier.",
-    "You're the dream I never want to wake up from.",
-    "Will you be the love of my life forever?",
+    "njn eapozhu ninte photo nokku ..idk why promise, sweet words alla..daily nokku  😘😘😘😘😘😘❤️❤️❤️",
+    "njn epo addicted aa ninnod ..please ..be my wife and my kunnji penn 😘😭😭",
+    "Will you be the love of my life forever? please ..please 😟😟😭",
   ];
 
   useEffect(() => {
@@ -54,7 +56,7 @@ const MarqueeProposal = () => {
         <span
           style={{
             fontSize: "2rem",
-            fontFamily: "Charm, serif", 
+            fontFamily: "Charm, serif",
             // fontFamily: "Beau Rivage, serif", 
             fontStyle: "normal",
             fontWeight: "700",

@@ -13,6 +13,8 @@ import purposerose from './assets/GifData/RoseCute.gif';
 import swalbg from './assets/Lovingbg2_main.jpg';
 import loveu from './assets/GifData/cutieSwal4.gif';
 
+import ArcticMonkeys from "./assets/AudioTracks/I wanna be yours - arctic monkeys - (320 Kbps).mp3";
+
 //! yes - Gifs Importing
 import yesgif0 from "./assets/GifData/Yes/lovecutie0.gif";
 import yesgif1 from "./assets/GifData/Yes/love2.gif";
@@ -38,22 +40,12 @@ import nogif6 from "./assets/GifData/No/breakRej6.gif";
 import nogif7 from "./assets/GifData/No/RejectNo.gif";
 import nogif8 from "./assets/GifData/No/breakRej7.gif";
 
-//! yes - Music Importing
-import yesmusic1 from "./assets/AudioTracks/Love_LoveMeLikeYouDo.mp3";
-import yesmusic2 from "./assets/AudioTracks/Love_EDPerfect.mp3";
-import yesmusic3 from "./assets/AudioTracks/Love_Nadaaniyan.mp3";
-import yesmusic4 from "./assets/AudioTracks/Love_JoTumMereHo.mp3";
-//! no - Music Importing
-import nomusic1 from "./assets/AudioTracks/Rejection_WeDontTalkAnyMore.mp3";
-import nomusic2 from "./assets/AudioTracks/Rejection_LoseYouToLoveMe.mp3";
-import nomusic3 from "./assets/AudioTracks/Reject_withoutMe.mp3";
-import nomusic4 from "./assets/AudioTracks/Neutral_Base_IHateU.mp3";
-import nomusic5 from "./assets/AudioTracks/Reject1_TooGood.mp3";
+// Songs imports removed as we are using a single track
+const YesMusic = [];
+const NoMusic = [];
 
 const YesGifs = [yesgif0, yesgif1, yesgif2, yesgif3, yesgif4, yesgif5, yesgif6, yesgif7, yesgif8, yesgif9, yesgif10, yesgif11];
 const NoGifs = [nogif0, nogif0_1, nogif1, nogif2, nogif3, nogif4, nogif5, nogif6, nogif7, nogif8];
-const YesMusic = [yesmusic1, yesmusic3, yesmusic4, yesmusic2];
-const NoMusic = [nomusic1, nomusic2, nomusic3, nomusic4, nomusic5];
 
 export default function Page() {
   const [noCount, setNoCount] = useState(0);
@@ -72,31 +64,31 @@ export default function Page() {
     let position;
     let tooClose;
     const minDistance = 15; // Minimum distance in 'vw' or 'vh'
-  
+
     do {
       position = {
         top: `${Math.random() * 90}vh`, // Keep within 90% of viewport height
         left: `${Math.random() * 90}vw`, // Keep within 90% of viewport width
       };
-  
+
       tooClose = existingPositions.some((p) => {
         const dx = Math.abs(parseFloat(p.left) - parseFloat(position.left));
         const dy = Math.abs(parseFloat(p.top) - parseFloat(position.top));
         return Math.sqrt(dx * dx + dy * dy) < minDistance;
       });
     } while (tooClose);
-  
+
     return position;
   };
-  
+
   const handleMouseEnterYes = () => {
     const gifs = [];
     const positions = [];
-  
+
     for (let i = 0; i < 10; i++) {
       const newPosition = generateRandomPositionWithSpacing(positions);
       positions.push(newPosition);
-  
+
       gifs.push({
         id: `heart-${i}`,
         src: heartGif,
@@ -106,18 +98,18 @@ export default function Page() {
         },
       });
     }
-  
+
     setFloatingGifs(gifs);
   };
-  
+
   const handleMouseEnterNo = () => {
     const gifs = [];
     const positions = [];
-  
+
     for (let i = 0; i < 10; i++) {
       const newPosition = generateRandomPositionWithSpacing(positions);
       positions.push(newPosition);
-  
+
       gifs.push({
         id: `sad-${i}`,
         src: sadGif,
@@ -127,24 +119,42 @@ export default function Page() {
         },
       });
     }
-  
+
     setFloatingGifs(gifs);
   };
-  
+
   const handleMouseLeave = () => {
     setFloatingGifs([]); // floating GIFs on mouse leave
   };
 
   // This ensures the "Yes" gif keeps restarting and playing infinitely
   useEffect(() => {
-    if (gifRef.current && yesPressed && noCount>3) {
+    if (gifRef.current && yesPressed && noCount > 3) {
       gifRef.current.src = YesGifs[currentGifIndex];
     }
   }, [yesPressed, currentGifIndex]);
 
+  // Effect to play music on first user interaction
+  useEffect(() => {
+    const handleFirstClick = () => {
+      if (!currentAudio) {
+        const audio = new Audio(ArcticMonkeys);
+        audio.loop = true;
+        audio.muted = isMuted;
+        setCurrentAudio(audio);
+        audio.play().catch((error) => console.log("Audio play failed:", error));
+      }
+    };
+
+    window.addEventListener("click", handleFirstClick);
+    return () => {
+      window.removeEventListener("click", handleFirstClick);
+    };
+  }, [currentAudio, isMuted]);
+
   // Use effect to change the Yes gif every 5 seconds
   useEffect(() => {
-    if (yesPressed && noCount>3) {
+    if (yesPressed && noCount > 3) {
       const intervalId = setInterval(() => {
         setCurrentGifIndex((prevIndex) => (prevIndex + 1) % YesGifs.length);
       }, 5000); // Change gif every 5 seconds
@@ -171,23 +181,23 @@ export default function Page() {
       }
     }
 
-    // Play song on first press or every 7th press after
+    // Play song logic removed to keep single track playing
     if (nextCount === 1 || (nextCount - 1) % 7 === 0) {
-      const nextSongIndex = Math.floor(nextCount / 7) % NoMusic.length;
-      playMusic(NoMusic[nextSongIndex], NoMusic);
+      // const nextSongIndex = Math.floor(nextCount / 7) % NoMusic.length;
+      // playMusic(NoMusic[nextSongIndex], NoMusic);
     }
   };
-  
+
   const handleYesClick = () => {
-    if(!popupShown){ // Only for Swal Fire Popup
+    if (!popupShown) { // Only for Swal Fire Popup
       setYesPressed(true);
     }
-    if(noCount>3){
+    if (noCount > 3) {
       setYesPressed(true);
-      playMusic(YesMusic[0], YesMusic); // Play the first "Yes" music by default
+      // playMusic(YesMusic[0], YesMusic); // Play the first "Yes" music by default
     }
   };
-  
+
   const playMusic = (url, musicArray) => {
     if (currentAudio) {
       currentAudio.pause(); // Stop the currently playing song
@@ -195,12 +205,8 @@ export default function Page() {
     }
     const audio = new Audio(url);
     audio.muted = isMuted;
+    audio.loop = true; // Loop the audio indefinitely
     setCurrentAudio(audio); // Set the new audio as the current one
-    audio.addEventListener('ended', () => {
-      const currentIndex = musicArray.indexOf(url);
-      const nextIndex = (currentIndex + 1) % musicArray.length;
-      playMusic(musicArray[nextIndex], musicArray); // Play the next song in the correct array
-    });
     audio.play();
   };
 
@@ -217,7 +223,7 @@ export default function Page() {
       "No",
       "Are you sure?",
       "Really sure?",
-      "Think again!",
+      "Think again please meenuuu!",
       "Last chance!",
       "Surely not?",
       "You might regret this!",
@@ -231,23 +237,23 @@ export default function Page() {
       "You're breaking my heart ;(",
       "But... why? 😢",
       "Please, pretty please? 💖",
-      "I can't take this! 😫",
+      "I can't take this nandhuuu! 😫",
       "Are you sure you want to do this to me? 😢",
       "You're gonna hurt my feelings! 😥",
       "I need you to reconsider, like now! 😓",
-      "I believe in you, don't disappoint me! 💔",
+      "good girl alle nandhu ..apo yes kodukk! 💔",
       "My heart says yes, what about yours? ❤️",
       "Don't leave me hanging! 😬",
       "Plsss? :( You're breaking my heart 💔",
     ];
-    
+
     return phrases[Math.min(noCount, phrases.length - 1)];
   };
 
   useEffect(() => {
     if (yesPressed && noCount < 4 && !popupShown) {
       Swal.fire({
-        title: "I love you sooo Much!!!❤️, You’ve stolen my heart completely!!! 🥰💖 But itni pyaari ladki aur itni jaldi haan? Thoda aur nakhre karke mujhe tarpaao na! 🥰✨",
+        title: "I love you sooo Much!!!❤️, you are my girl and i need youuuuu!!! 🥰💖 namala ethra fight aayalu ninna enikk venam ..athil no change and ne enth kaanichalu eth enod ulla freedom and love aayitt njn kaanu,namal eni munnott ..love together , build together , grow together 🥰✨",
         showClass: {
           popup: `
             animate__animated
@@ -270,11 +276,11 @@ export default function Page() {
       setYesPressed(false);
     }
   }, [yesPressed, noCount, popupShown]);
-  
+
   useEffect(() => {
     if (yesPressed && noCount > 3 && !yespopupShown) {
       Swal.fire({
-        title: "I love you so much!! ❤️ You are my everything, my joy, my forever. Every moment with you is a memory I’ll cherish forever, and my heart beats only for you.</br> Will you be the love of my life forever?",
+        title: "I love you so much!! ❤️ You are my everything, i need you ..meenu epozhu enikk best aa and aval nallahe kutti aa njn kandathil vechitt ..nallahe kutti ..(my shuttumanniiiii)).</br> Will you be the love of my life forever?",
         width: 800,
         padding: "2em",
         color: "#716add",
@@ -294,7 +300,7 @@ export default function Page() {
   useEffect(() => {
     if (noCount == 25) {
       Swal.fire({
-        title: "My love for you is endless, like the stars in the sky—shining for you every night, even if you don’t always notice. 🌟 I’ll wait patiently, proving every day that you’re my everything. ❤️ Please press ‘Yes’ and let’s make this a forever story. 🥰✨<br/>'True love never gives up; it grows stronger with time.'",
+        title: "My love for you is endless, like the stars in the sky—shining for you every night, njn wait chyanuuu ...aa yes kodukk ..ente ponnu meenu alle ...koduthile god kopikuu ..plese😭😭😭. ❤️ Please press ‘Yes’ namukk orumich sign laban kazhikande . 🥰✨<br/>'True love never gives up; it grows stronger with time...eathra namal kalambiyalu namala vitt povula nn orapp anel alle kalambu athond ente meenu ente mathram aa 😁😁🤞'hehe",
         width: 850,
         padding: "2em",
         color: "#716add",
@@ -319,7 +325,7 @@ export default function Page() {
       {noCount > 16 && noCount < 25 && yesPressed == false && <MouseStealing />}
 
       <div className="overflow-hidden flex flex-col items-center justify-center pt-4 h-screen -mt-16 selection:bg-rose-600 selection:text-white text-zinc-900">
-        {yesPressed && noCount>3 ? (
+        {yesPressed && noCount > 3 ? (
           <>
             <img
               ref={gifRef}
@@ -328,7 +334,7 @@ export default function Page() {
               alt="Yes Response"
             />
             <div className="text-4xl md:text-6xl font-bold my-2" style={{ fontFamily: "Charm, serif", fontWeight: "700", fontStyle: "normal" }}>I Love You !!!</div>
-            <div  className="text-4xl md:text-4xl font-bold my-1" style={{ fontFamily: "Beau Rivage, serif", fontWeight: "500", fontStyle: "normal" }}> You’re the love of my life. </div> 
+            <div className="text-4xl md:text-4xl font-bold my-1" style={{ fontFamily: "Beau Rivage, serif", fontWeight: "500", fontStyle: "normal" }}> You’re the love of my life. </div>
             <WordMareque />
           </>
         ) : (
@@ -383,28 +389,13 @@ export default function Page() {
         >
           {isMuted ? <BsVolumeMuteFill size={26} /> : <BsVolumeUpFill size={26} />}
         </button>
-        <Footer />
+
       </div>
     </>
   );
 }
 
-const Footer = () => {
-  return (
-    <a
-      className="fixed bottom-2 right-2 backdrop-blur-md opacity-80 hover:opacity-95 border p-1 rounded border-rose-300"
-      href="https://github.com/UjjwalSaini07"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Made with{" "}
-      <span role="img" aria-label="heart">
-        ❤️
-      </span>
-      {" "}by Ujjwal
-    </a>
-  );
-};
+
 
 
 

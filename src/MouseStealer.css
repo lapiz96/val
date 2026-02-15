@@ -81,9 +81,12 @@
 }
 
 @keyframes peek {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(10px);
   }
+
   50% {
     transform: translateY(0);
   }
@@ -94,6 +97,7 @@
     bottom: 10px;
     transform: scale(1.1);
   }
+
   to {
     bottom: -300px;
     transform: scale(1);

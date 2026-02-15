@@ -40,9 +40,8 @@ const GrabZone = ({ cursorGrabbed, onCursorGrabbed }) => {
 
   return (
     <div
-      className={`grab-zone ${
-        inZone ? "grab-zone--active" : nearZone ? "grab-zone--peek" : ""
-      }`}
+      className={`grab-zone ${inZone ? "grab-zone--active" : nearZone ? "grab-zone--peek" : ""
+        }`}
     >
       <Grabber
         cursorGrabbed={cursorGrabbed}
@@ -74,15 +73,14 @@ const Grabber = ({ cursorGrabbed, onCursorGrabbed, active, near }) => {
 
   return (
     <div
-      className={`grabber ${
-        stealing
+      className={`grabber ${stealing
           ? "grabber--stealing"
           : cursorGrabbed
-          ? "grabber--grabbed"
-          : near
-          ? "grabber--near"
-          : "grabber--waiting"
-      }`}
+            ? "grabber--grabbed"
+            : near
+              ? "grabber--near"
+              : "grabber--waiting"
+        }`}
       ref={ref}
       onMouseEnter={handleMouseEnter}
     >
@@ -110,16 +108,16 @@ const App = () => {
     if (grabberElement) {
       grabberElement.style.cursor = "none"; // Hide cursor on grabber
     }
-  
+
     setTimeout(() => {
       setCursorGrabbed(false);
-      document.body.style.cursor = ""; 
+      document.body.style.cursor = "";
       if (grabberElement) {
-        grabberElement.style.cursor = ""; 
+        grabberElement.style.cursor = "";
       }
     }, 8000); // Release the grab after 8 seconds
   };
-  
+
   return (
     <div>
       <GrabZone cursorGrabbed={cursorGrabbed} onCursorGrabbed={handleCursorGrabbed} />
@@ -130,7 +128,7 @@ const App = () => {
 export default App;
 
 
-// Todo: Original Perfect Code 
+// Todo: Original Perfect Code
 // import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 // import "./mouse.css";
 
